@@ -7,12 +7,12 @@
   title: The Bruhat order on symmetric groups via intrinsic coverings of compositions
   event: IV BMLNS, Brazilian Meeting on Loops and Nonassociative Systems
 
-- date: ""
+- date: "2026-11-26"
   title: Poincaré polynomials of real flag manifolds
   event: SIMPLIE
   place: Maringá
 
-- date: ""
+- date: "2026-02"
   title: Poincaré polynomials of real flag manifolds
   event: Universidade de Brasília
   place: Brasília
@@ -27,15 +27,15 @@
 
 - date: "2024"
   title: A geometria do ladrilhamento e o chapéu de Einstein
-  event: {en: Seminar, pt: Seminário}
+  event: SEMAT, IME/UFF
 
 - date: "2024"
   title: Theta-vexillary signed permutations
-  event: {en: Seminar, pt: Seminário}
+  event: SEMAT, IME/UFF
 
 - date: "2023"
   title: A geometria do ladrilhamento e o chapéu de Einstein
-  event: {en: Symposium, pt: Simpósio}
+  event: SIMMA
 
 - date: "2023"
   title: Poincaré polynomial of flag manifolds for some split real forms
@@ -43,7 +43,7 @@
 
 - date: "2020"
   title: Coeficientes do operador fronteira e homologia de variedades flag de tipo A
-  event: {en: Seminar, pt: Seminário}
+  event: {en: "Seminar, UNICAMP", pt: "Seminário, UNICAMP"}
 
 - date: "2019"
   title: Introdução ao LaTeX
