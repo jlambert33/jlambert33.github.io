@@ -118,6 +118,7 @@ pages:
           - {label: jordanlambert@id.uff.br, url: "mailto:jordanlambert@id.uff.br", style: primary}
           - {label: {en: Publications, pt: Publicações}, url: "#publications"}
           - {label: GitHub, url: "https://github.com/jlambert33"}
+          - {label: Lattes, url: "http://lattes.cnpq.br/4770822947608299"}
         aside: {type: bruhat, n: 4, start: "3412"}
 
       - type: image                     # put the photo in assets/ and fill in src
@@ -286,6 +287,7 @@ footer:
     - {label: Universidade Federal Fluminense, url: "https://www.uff.br/"}
     - {label: "ICEx, Volta Redonda", url: "https://icex.sites.uff.br/"}
     - {label: GitHub, url: "https://github.com/jlambert33"}
+    - {label: Lattes, url: "http://lattes.cnpq.br/4770822947608299"}
   logo:                                  # optional: put the file in assets/ and fill in src
     src: assets/logo-uff.png
     alt: Universidade Federal Fluminense
