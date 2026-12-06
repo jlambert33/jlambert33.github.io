@@ -33,7 +33,8 @@
 
 - date: "2024"
   title: Theta-vexillary signed permutations
-  event: SEMAT, IME/UFF
+  event: {en: "Algebra Seminar, IMPA", pt: "Seminário de Álgebra, IMPA"}
+  place: Rio de Janeiro
 
 - date: "2023"
   title: A geometria do ladrilhamento e o chapéu de Einstein
