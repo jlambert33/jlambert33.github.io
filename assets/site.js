@@ -23,26 +23,38 @@ const md = s => S0(s).trim().split(/\n\s*\n/).filter(Boolean).map(p => {
 
 /* ---------- load data ---------- */
 const load = async f => { const r = await fetch(f, {cache: 'no-cache'}); if (!r.ok) throw new Error(`${f} (${r.status})`); return jsyaml.load(await r.text(), {schema: jsyaml.CORE_SCHEMA}); };
-let S;
-try { S = await load('data/site.yml'); }
+let SR;
+try { SR = await load('data/site.yml'); }
 catch (e) { $('main').innerHTML = `<div class="wrap err"><p><b>Could not read data/site.yml.</b> ${esc(e.message)}</p><p>Open the site through a web server (GitHub Pages, or <code>python3 -m http.server</code> in this folder), not as a file.</p></div>`; return; }
-const D = {};
-for (const [k, f] of Object.entries(S.data || {})) { try { D[k] = await load(f); } catch (e) { console.warn('Data file not loaded:', e.message); D[k] = null; } }
-const T = Object.assign({upcoming:'Upcoming', slides:'Slides', video:'Video', current:'Current', former:'Former', theme:'Switch light or dark theme', contact:'Contact', bibtex:'BibTeX', copied:'Copied to the clipboard', copyfail:'Select the text to copy it'}, S.labels || {});
+const DR = {};
+for (const [k, f] of Object.entries(SR.data || {})) { try { DR[k] = await load(f); } catch (e) { console.warn('Data file not loaded:', e.message); DR[k] = null; } }
+
+/* ---------- languages ----------
+   With "languages: [en, pt]" in site.yml, any text may be written once (shown in every language)
+   or as {en: ..., pt: ...}. A text given in one language only is shown in that language. */
+const LANGS = arr(SR.languages).map(S0);
+const isTr = o => !!o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).length > 0 && Object.keys(o).every(k => LANGS.includes(k));
+const pick = (x, l) => Array.isArray(x) ? x.map(y => pick(y, l)) : isTr(x) ? pick(x[l] ?? x[LANGS.find(k => x[k] != null)], l) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, pick(v, l)])) : x;
+const LB = {
+  en: {upcoming:'Upcoming', slides:'Slides', video:'Video', current:'Current', former:'Former', theme:'Switch light or dark theme', contact:'Contact', bibtex:'BibTeX', copied:'Copied to the clipboard', copyfail:'Select the text to copy it', bruhat:'Bruhat order on', tap:'tap an element', vex:'vexillary', notvex:'not vexillary', permhelp:'Type a permutation, such as 41532.', permuse:'Use each of 1, …, N exactly once.', other:'Ver em português'},
+  pt: {upcoming:'Em breve', slides:'Slides', video:'Vídeo', current:'Atuais', former:'Anteriores', theme:'Alternar tema claro ou escuro', contact:'Contato', bibtex:'BibTeX', copied:'Copiado para a área de transferência', copyfail:'Selecione o texto para copiar', bruhat:'Ordem de Bruhat em', tap:'toque em um elemento', vex:'vexilar', notvex:'não vexilar', permhelp:'Digite uma permutação, como 41532.', permuse:'Use cada um de 1, …, N exatamente uma vez.', other:'View in English'}
+};
+const LNAME = {en: 'EN', pt: 'PT'};
+let S, D, T, lang;
+const apply = l => { lang = l; S = pick(SR, l); D = pick(DR, l); T = Object.assign({}, LB.en, LB[l] || {}, S.labels || {}); };
+const first = (() => {
+  try { const v = localStorage.getItem('site-lang'); if (LANGS.includes(v)) return v; } catch (e) {}
+  for (const n of navigator.languages || [navigator.language]) { const m = LANGS.find(k => S0(n).toLowerCase().startsWith(k)); if (m) return m; }
+  const d = S0(SR.lang).slice(0, 2); return LANGS.includes(d) ? d : (LANGS[0] || d || 'en');
+})();
+apply(first);
 
 /* colours, titles */
 const C = S.colors || {};
 if (C.light) R0.style.setProperty('--l', C.light);
 if (C.dark) R0.style.setProperty('--dk', C.dark);
 if (C.accent) R0.style.setProperty('--acc', C.accent);
-document.title = S.title || S.name || document.title;
-if (S.lang) R0.lang = S.lang;
-if (S.description) document.querySelector('meta[name=description]').content = S.description;
-if (S.favicon) document.querySelector('link[rel=icon]').href = S.favicon;
-const HL = S.header_logo || {};
-if (HL.src) { const a = $('logo'); a.classList.toggle('two', !!HL.src_dark);
-  a.innerHTML = `<img class="hl l" src="${url(HL.src)}" alt="${esc(HL.alt || '')}">${HL.src_dark ? `<img class="hl d" src="${url(HL.src_dark)}" alt="${esc(HL.alt || '')}">` : ''}${HL.show_name === false ? '' : '<span id="brandname"></span>'}`; }
-if ($('brandname')) $('brandname').textContent = S.name || '';
+/* fonts (once) */
 const FN = S.fonts || {};
 if (FN.heading || FN.body) {
   const fam = [FN.heading, FN.body].filter(Boolean).map(f => 'family=' + encodeURIComponent(S0(f)).replace(/%20/g, '+') + ':wght@400;500;600;700').join('&');
@@ -50,7 +62,7 @@ if (FN.heading || FN.body) {
   if (FN.heading) R0.style.setProperty('--fh', `"${S0(FN.heading).replace(/"/g, '')}", sans-serif`);
   if (FN.body) R0.style.setProperty('--fb', `"${S0(FN.body).replace(/"/g, '')}", system-ui, sans-serif`);
 }
-$('tb').setAttribute('aria-label', T.theme);
+
 
 /* ---------- permutations (for the widgets) ---------- */
 const perms = a => a.length < 2 ? [a] : a.flatMap((x, i) => perms(a.filter((_, j) => j !== i)).map(p => [x, ...p]));
@@ -140,7 +152,7 @@ const B = {
   bruhat: b => {
     const n = Math.min(Math.max(parseInt(b.n) || 4, 2), 4), id = 'br' + (++uid);
     after.push(() => bruhat(id, n, S0(b.start || (n === 4 ? '3412' : '231')), b));
-    return `<div class="panel"><div class="fig"><svg id="${id}" role="img" aria-label="Bruhat order on S${n}"></svg></div><div class="cap"><span>${inl(b.caption || `Bruhat order on $S_${n}$ · tap an element`)}</span><span id="${id}r"></span></div></div>`;
+    return `<div class="panel"><div class="fig"><svg id="${id}" role="img" aria-label="Bruhat order on S${n}"></svg></div><div class="cap"><span>${inl(b.caption || `${T.bruhat} $S_${n}$ · ${T.tap}`)}</span><span id="${id}r"></span></div></div>`;
   },
   lehmer: b => {
     const id = 'lh' + (++uid), ex = arr(b.examples || ['41532', '3412', '2143', '654321']);
@@ -176,7 +188,7 @@ function bruhat(id, n, start, b) {
     Sn.forEach(w => { const k = key(w), [x, y] = pos[k], on = inI(w), me = k === key(sel); o += `<g data-k="${k}" style="cursor:pointer"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="${me ? acc : on ? ink : bg}" stroke="${me ? acc : on ? ink : mu}" stroke-width="${on || me ? 1 : 1.2}"/><text x="${x}" y="${y + fs * .36}" text-anchor="middle" font-family="${ff}" font-size="${fs}" font-weight="500" fill="${me ? '#fff' : on ? bg : ink}">${k}</text></g>`; });
     s.innerHTML = o;
     const parts = [`\\ell(${key(sel)})=${len(sel)}`, `\\operatorname{code}=(${code(sel).join(',')})`, `\\#[e,w]=${Sn.filter(inI).length}`];
-    if (b.vexillary !== false && n === 4) parts.push(has2143(sel) ? '\\text{not vexillary}' : '\\text{vexillary}');
+    if (b.vexillary !== false && n === 4) parts.push(`\\text{${has2143(sel) ? T.notvex : T.vex}}`);
     tex(rd, parts.join(',\\ '));
   };
   s.addEventListener('click', e => { const g = e.target.closest('g[data-k]'); if (!g) return; sel = g.dataset.k.split('').map(Number); draw(); });
@@ -186,7 +198,7 @@ function lehmer(id, start) {
   const pw = $(id + 'i'), dg = $(id + 'd'), er = $(id + 'e'), lr = $(id + 'r'); if (!pw) return;
   const go = () => {
     const t = pw.value.replace(/\D/g, ''), w = t.split('').map(Number), n = w.length;
-    if (!(n > 0 && w.every(x => x >= 1 && x <= n) && new Set(w).size === n)) { er.textContent = n ? `Use each of 1, …, ${n} exactly once.` : 'Type a permutation, such as 41532.'; return; }
+    if (!(n > 0 && w.every(x => x >= 1 && x <= n) && new Set(w).size === n)) { er.textContent = n ? T.permuse.replace('N', n) : T.permhelp; return; }
     er.textContent = ''; const c = code(w);
     dg.innerHTML = w.map((x, i) => `<div class="row"><span>${i + 1}</span><div class="c">${Array.from({length: n - 1 - i}, (_, k) => `<i class="${k < c[i] ? 'f' : ''}${k < c[i] && k === c[i] - 1 ? ' k' : ''}"></i>`).join('')}</div><em>${c[i]}</em></div>`).join('');
     tex(lr, `w=${t},\\quad \\operatorname{code}(w)=(${c.join(',')}),\\quad \\ell(w)=${len(w)}`);
@@ -196,8 +208,22 @@ function lehmer(id, start) {
   go();
 }
 
-/* ---------- pages ---------- */
-const pages = arr(S.pages).filter(p => !p.hide).map(p => ({...p, html: arr(p.blocks).map(b => { const h = render(b); return h ? `<div class="blk">${h}</div>` : ''; }).join('')})).filter(p => p.html);
+/* ---------- build (again on every language change) ---------- */
+let pages = [];
+function build() {
+R0.lang = lang === 'pt' ? 'pt-BR' : lang || S0(S.lang) || 'en';
+document.title = S.title || S.name || document.title;
+if (S.description) document.querySelector('meta[name=description]').content = S.description;
+if (S.favicon) document.querySelector('link[rel=icon]').href = S.favicon;
+const HL = S.header_logo || {};
+if (HL.src) { const a = $('logo'); a.classList.toggle('two', !!HL.src_dark);
+  a.innerHTML = `<img class="hl l" src="${url(HL.src)}" alt="${esc(HL.alt || '')}">${HL.src_dark ? `<img class="hl d" src="${url(HL.src_dark)}" alt="${esc(HL.alt || '')}">` : ''}${HL.show_name === false ? '' : '<span id="brandname"></span>'}`; }
+if ($('brandname')) $('brandname').textContent = S.name || '';
+$('tb').setAttribute('aria-label', T.theme);
+const lb = $('lb');
+if (lb) { lb.hidden = LANGS.length < 2; const nx = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; lb.textContent = LNAME[nx] || S0(nx).toUpperCase(); lb.setAttribute('aria-label', T.other); lb.title = T.other; }
+after.length = 0; draws.length = 0;
+pages = arr(S.pages).filter(p => !p.hide).map(p => ({...p, html: arr(p.blocks).map(b => { const h = render(b); return h ? `<div class="blk">${h}</div>` : ''; }).join('')})).filter(p => p.html);
 if (!pages.length) { $('main').innerHTML = '<p class="wrap err">No pages to show. Check the pages list in data/site.yml.</p>'; return; }
 $('main').innerHTML = pages.map(p => `<section class="v" id="v-${esc(p.id)}"><div class="wrap">${p.heading === false || p === pages[0] ? '' : `<h2>${esc(p.heading || p.title)}</h2>`}${p.html}</div></section>`).join('');
 $('nav').innerHTML = pages.length > 1 ? pages.map(p => `<a href="#${esc(p.id)}">${esc(p.title)}</a>`).join('') : '';
@@ -210,8 +236,11 @@ $('foot').innerHTML = `<div class="wrap"><div>${col1}</div>${F.address ? `<div><
 
 if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});
 after.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+}
+build();
+$('lb')?.addEventListener('click', () => { const nx = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; try { localStorage.setItem('site-lang', nx); } catch (e) {} apply(nx); build(); route(); mark(); });
 
-const route = () => { const h = location.hash.slice(1), v = pages.some(p => p.id === h) ? h : pages[0].id;
+const route = () => { if (!pages.length) return; const h = location.hash.slice(1), v = pages.some(p => p.id === h) ? h : pages[0].id;
   pages.forEach(p => $('v-' + p.id).classList.toggle('show', p.id === v));
   $('nav').querySelectorAll('a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v));
   if (h) scrollTo(0, 0); draws.forEach(d => d()); };

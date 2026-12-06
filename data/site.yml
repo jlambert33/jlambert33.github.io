@@ -3,12 +3,23 @@
 #  Edit the text between quotes or after the colons. Keep the indentation (spaces, not tabs).
 #  Formulas: $...$ inline and $$...$$ on their own paragraph (LaTeX, rendered by KaTeX).
 #  Text fields accept **bold**, *italic*, [link](https://...) and lists with "- ".
+#
+#  Two languages: any text can be written once (shown in both languages) or as
+#      title: {en: Research, pt: Pesquisa}
+#  or, for long texts,
+#      text:
+#        en: ...
+#        pt: ...
+#  A text in one language only is shown as it is in both.
 # ------------------------------------------------------------------
 
 name: Jordan Lambert
 title: Jordan Lambert                 # browser tab title
-description: Jordan Lambert, Department of Mathematics, ICEx, Universidade Federal Fluminense.
-lang: en
+description:
+  en: Jordan Lambert, Department of Mathematics, ICEx, Universidade Federal Fluminense.
+  pt: Jordan Lambert, Departamento de Matemática, ICEx, Universidade Federal Fluminense.
+lang: en                              # used when the visitor's browser language is not in the list below
+languages: [en, pt]                   # shows the EN/PT button; use [en] or [pt] for one language only
 email: jordanlambert@id.uff.br
 favicon: assets/favicon.svg
 
@@ -66,15 +77,10 @@ data:
   students: data/students.yml
   links: data/links.yml
 
-# Words used by the site (translate if your site is in Portuguese).
-labels:
-  upcoming: Upcoming
-  slides: Slides
-  current: Current
-  former: Former
-  contact: Contact
-  bibtex: BibTeX
-  copied: Copied to the clipboard
+# The site's own words (Upcoming, Slides, Contact...) come in English and Portuguese.
+# To change one, add for example:
+# labels:
+#   upcoming: {en: Coming soon, pt: Em breve}
 
 # ------------------------------------------------------------------
 #  Pages: each one has an id (used in the address, #id), a title (menu) and a list of blocks.
@@ -86,21 +92,31 @@ labels:
 pages:
 
   - id: home
-    title: Home
+    title: {en: Home, pt: Início}
     blocks:
       - type: profile
         # photo: assets/foto.jpg        # optional round photo above your name
-        subtitle: |
-          Assistant professor · Department of Mathematics, ICEx
-          Universidade Federal Fluminense, Volta Redonda
-        text: >
-          I work on the topology of real flag manifolds and the combinatorics of Coxeter groups:
-          Bruhat order, signed permutations and pattern avoidance, usually with a computer close by
-          running SageMath. BSc, MSc and PhD in mathematics from [UNICAMP](https://www.unicamp.br/)
-          (2010, 2013, 2017).
+        subtitle:
+          en: |
+            Assistant professor · Department of Mathematics, ICEx
+            Universidade Federal Fluminense, Volta Redonda
+          pt: |
+            Professor adjunto · Departamento de Matemática, ICEx
+            Universidade Federal Fluminense, Volta Redonda
+        text:
+          en: >
+            I work on the topology of real flag manifolds and the combinatorics of Coxeter groups:
+            Bruhat order, signed permutations and pattern avoidance, usually with a computer close by
+            running SageMath. BSc, MSc and PhD in mathematics from [UNICAMP](https://www.unicamp.br/)
+            (2010, 2013, 2017).
+          pt: >
+            Trabalho com a topologia de variedades flag reais e a combinatória de grupos de Coxeter:
+            ordem de Bruhat, permutações com sinal e evitação de padrões, quase sempre com um computador
+            por perto rodando SageMath. Bacharelado, mestrado e doutorado em matemática pela
+            [UNICAMP](https://www.unicamp.br/) (2010, 2013, 2017).
         buttons:
           - {label: jordanlambert@id.uff.br, url: "mailto:jordanlambert@id.uff.br", style: primary}
-          - {label: Publications, url: "#publications"}
+          - {label: {en: Publications, pt: Publicações}, url: "#publications"}
           - {label: GitHub, url: "https://github.com/jlambert33"}
         aside: {type: bruhat, n: 4, start: "3412"}
 
@@ -114,86 +130,132 @@ pages:
 
       - type: cards
         items:
-          - title: A formula I like
-            text: |
-              Over $\mathbb{Z}_2$, the real flag manifold of $\mathbb{R}^n$ has Poincaré polynomial
+          - title: {en: A formula I like, pt: Uma fórmula de que gosto}
+            text:
+              pt: |
+                Sobre $\mathbb{Z}_2$, a variedade flag real de $\mathbb{R}^n$ tem polinômio de Poincaré
 
-              $$P(t)=\sum_{w\in S_n} t^{\ell(w)}=\prod_{k=1}^{n}\bigl(1+t+\cdots+t^{k-1}\bigr)=[n]_t!\,,$$
+                $$P(t)=\sum_{w\in S_n} t^{\ell(w)}=\prod_{k=1}^{n}\bigl(1+t+\cdots+t^{k-1}\bigr)=[n]_t!\,,$$
 
-              since every boundary coefficient $c(w,w')\in\{0,\pm2\}$ vanishes mod 2. For $n=4$ these are the
-              row sizes of the diagram above: $1+3t+5t^2+6t^3+5t^4+3t^5+t^6$. Over $\mathbb{Z}$ the coefficients
-              $\pm2$ create torsion, and computing them is much of my work with L. Rabelo.
+                pois todo coeficiente de bordo $c(w,w')\in\{0,\pm2\}$ se anula módulo 2. Para $n=4$, os
+                coeficientes são os tamanhos das fileiras do diagrama acima: $1+3t+5t^2+6t^3+5t^4+3t^5+t^6$.
+                Sobre $\mathbb{Z}$, os coeficientes $\pm2$ criam torção, e calculá-los é boa parte do meu
+                trabalho com L. Rabelo.
+              en: |
+                Over $\mathbb{Z}_2$, the real flag manifold of $\mathbb{R}^n$ has Poincaré polynomial
+
+                $$P(t)=\sum_{w\in S_n} t^{\ell(w)}=\prod_{k=1}^{n}\bigl(1+t+\cdots+t^{k-1}\bigr)=[n]_t!\,,$$
+
+                since every boundary coefficient $c(w,w')\in\{0,\pm2\}$ vanishes mod 2. For $n=4$ these are the
+                row sizes of the diagram above: $1+3t+5t^2+6t^3+5t^4+3t^5+t^6$. Over $\mathbb{Z}$ the coefficients
+                $\pm2$ create torsion, and computing them is much of my work with L. Rabelo.
             links:
               - {label: "arXiv:2605.04944", url: "https://arxiv.org/abs/2605.04944"}
-          - title: Vexillary permutations
-            text: |
-              A permutation is vexillary when it avoids the pattern 2143: no $i<j<k<l$ with
-              $w_j<w_i<w_l<w_k$. By Lascoux–Schützenberger and Stanley, these are exactly the permutations
-              whose Stanley symmetric function is a single Schur function,
+          - title: {en: Vexillary permutations, pt: Permutações vexilares}
+            text:
+              pt: |
+                Uma permutação é vexilar quando evita o padrão 2143: não existem $i<j<k<l$ com
+                $w_j<w_i<w_l<w_k$. Por Lascoux–Schützenberger e Stanley, são exatamente as permutações
+                cuja função simétrica de Stanley é uma única função de Schur,
 
-              $$w \text{ avoids } 2143 \iff F_w = s_{\lambda(w)}.$$
+                $$w \text{ evita } 2143 \iff F_w = s_{\lambda(w)}.$$
 
-              In $S_4$ every element is vexillary except 2143; tap it in the diagram. For signed permutations,
-              the theta-vexillary ones index degeneracy loci of types B and C, and I characterized them by
-              corners of the Rothe diagram and by avoidance of thirteen signed patterns.
+                Em $S_4$, todo elemento é vexilar, exceto 2143; toque nele no diagrama. Entre as permutações
+                com sinal, as theta-vexilares indexam lugares de degenerescência dos tipos B e C, e eu as
+                caracterizei pelos cantos do diagrama de Rothe e pela evitação de treze padrões com sinal.
+              en: |
+                A permutation is vexillary when it avoids the pattern 2143: no $i<j<k<l$ with
+                $w_j<w_i<w_l<w_k$. By Lascoux–Schützenberger and Stanley, these are exactly the permutations
+                whose Stanley symmetric function is a single Schur function,
+
+                $$w \text{ avoids } 2143 \iff F_w = s_{\lambda(w)}.$$
+
+                In $S_4$ every element is vexillary except 2143; tap it in the diagram. For signed permutations,
+                the theta-vexillary ones index degeneracy loci of types B and C, and I characterized them by
+                corners of the Rothe diagram and by avoidance of thirteen signed patterns.
             links:
               - {label: "Electron. J. Combin. 25(4), P4.53", url: "https://arxiv.org/abs/1807.08797"}
               - {label: "Pattern database P0054", url: "https://math.depaul.edu/~bridget/cgi-bin/dppa.cgi?choice=3&search=P0054"}
 
       - type: callout
-        title: Para estudantes
-        text: >
-          Oriento iniciação científica e TCC em temas variados de álgebra, geometria, análise e
-          combinatória. Se você já tem um assunto em mente, ou quer descobrir um, me escreva e
-          conversamos sobre um projeto que combine com você.
+        title: {en: For students, pt: Para estudantes}
+        text:
+          pt: >
+            Oriento iniciação científica e TCC em temas variados de álgebra, geometria, análise e
+            combinatória. Se você já tem um assunto em mente, ou quer descobrir um, me escreva e
+            conversamos sobre um projeto que combine com você.
+          en: >
+            I supervise undergraduate research and final-year projects (TCC) on a wide range of topics in
+            algebra, geometry, analysis and combinatorics. If you have a subject in mind, or want to find
+            one, write to me and we can talk about a project that suits you.
         button: {label: jordanlambert@id.uff.br, url: "mailto:jordanlambert@id.uff.br"}
 
   - id: research
-    title: Research
+    title: {en: Research, pt: Pesquisa}
     blocks:
       - type: text
-        text: |
-          A real flag manifold is a homogeneous space $\mathbb{F}_\Theta = G/P_\Theta$, with $G$ a real
-          semisimple Lie group and $P_\Theta$ a parabolic subgroup. Its Schubert cells are indexed by the
-          Weyl group $W$, and the cellular boundary map has coefficients
+        text:
+          pt: |
+            Uma variedade flag real é um espaço homogêneo $\mathbb{F}_\Theta = G/P_\Theta$, com $G$ um grupo
+            de Lie real semissimples e $P_\Theta$ um subgrupo parabólico. Suas células de Schubert são indexadas
+            pelo grupo de Weyl $W$, e o operador de bordo celular tem coeficientes
 
-          $$\partial\, \mathcal{S}_w=\sum_{w' \lessdot w} c(w,w')\,\mathcal{S}_{w'},\qquad c(w,w')\in\{0,\pm 2\}.$$
+            $$\partial\, \mathcal{S}_w=\sum_{w' \lessdot w} c(w,w')\,\mathcal{S}_{w'},\qquad c(w,w')\in\{0,\pm 2\}.$$
 
-          Much of my work, with Lonardo Rabelo, turns this into combinatorics: formulas for $c(w,w')$
-          through heights of roots, the integral homology of isotropic and orthogonal Grassmannians, and
-          Poincaré polynomials of classical and exceptional real flag manifolds, computed and checked in SageMath.
+            Boa parte do meu trabalho, com Lonardo Rabelo, transforma isso em combinatória: fórmulas para
+            $c(w,w')$ via alturas de raízes, a homologia inteira de Grassmannianas isotrópicas e ortogonais, e
+            polinômios de Poincaré de variedades flag reais clássicas e excepcionais, calculados e conferidos em SageMath.
 
-          On the combinatorial side I study the Bruhat order on Coxeter groups, Grassmannian and signed
-          permutations, and pattern avoidance, such as theta-vexillary and amenable signed permutations.
+            No lado combinatório, estudo a ordem de Bruhat em grupos de Coxeter, permutações Grassmannianas e com
+            sinal, e evitação de padrões, como as permutações com sinal theta-vexilares e amenable.
+          en: |
+            A real flag manifold is a homogeneous space $\mathbb{F}_\Theta = G/P_\Theta$, with $G$ a real
+            semisimple Lie group and $P_\Theta$ a parabolic subgroup. Its Schubert cells are indexed by the
+            Weyl group $W$, and the cellular boundary map has coefficients
+
+            $$\partial\, \mathcal{S}_w=\sum_{w' \lessdot w} c(w,w')\,\mathcal{S}_{w'},\qquad c(w,w')\in\{0,\pm 2\}.$$
+
+            Much of my work, with Lonardo Rabelo, turns this into combinatorics: formulas for $c(w,w')$
+            through heights of roots, the integral homology of isotropic and orthogonal Grassmannians, and
+            Poincaré polynomials of classical and exceptional real flag manifolds, computed and checked in SageMath.
+
+            On the combinatorial side I study the Bruhat order on Coxeter groups, Grassmannian and signed
+            permutations, and pattern avoidance, such as theta-vexillary and amenable signed permutations.
       - type: cards
         items:
-          - {title: Topology of flag manifolds, accent: false, text: "Cellular homology, boundary coefficients, Poincaré polynomials over $\\mathbb{Z}$ and $\\mathbb{Z}_2$."}
-          - {title: Combinatorics of Coxeter groups, accent: false, text: "Bruhat order, covering relations, Lehmer codes, signed permutations."}
-          - {title: Computation, accent: false, text: "SageMath code for the homology of real flag manifolds, on GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology)."}
+          - title: {en: Topology of flag manifolds, pt: Topologia de variedades flag}
+            accent: false
+            text: {en: "Cellular homology, boundary coefficients, Poincaré polynomials over $\\mathbb{Z}$ and $\\mathbb{Z}_2$.", pt: "Homologia celular, coeficientes de bordo, polinômios de Poincaré sobre $\\mathbb{Z}$ e $\\mathbb{Z}_2$."}
+          - title: {en: Combinatorics of Coxeter groups, pt: Combinatória de grupos de Coxeter}
+            accent: false
+            text: {en: "Bruhat order, covering relations, Lehmer codes, signed permutations.", pt: "Ordem de Bruhat, relações de cobertura, códigos de Lehmer, permutações com sinal."}
+          - title: {en: Computation, pt: Computação}
+            accent: false
+            text: {en: "SageMath code for the homology of real flag manifolds, on GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology).", pt: "Código SageMath para a homologia de variedades flag reais, no GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology)."}
       - type: talks
-        title: Talks
+        title: {en: Talks, pt: Palestras}
 
   - id: publications
-    title: Publications
+    title: {en: Publications, pt: Publicações}
     blocks:
       - type: publications
         groups:
           - {type: article, title: ""}
           - {type: preprint, title: Preprints}
-          - {type: thesis, title: Theses}
-          - {type: progress, title: Work in progress}
+          - {type: thesis, title: {en: Theses, pt: Teses}}
+          - {type: progress, title: {en: Work in progress, pt: Em andamento}}
 
   - id: teaching
-    title: Teaching
+    title: {en: Teaching, pt: Ensino}
     blocks:
       - type: teaching
       - type: callout
-        title: Lecture notes
-        text: Introdução à Matemática Superior (in Portuguese).
-        button: {label: Repository and PDF, url: "https://github.com/jlambert33/Apostila-IMS"}
+        title: {en: Lecture notes, pt: Apostila}
+        text: {en: Introdução à Matemática Superior (in Portuguese)., pt: Introdução à Matemática Superior.}
+        button: {label: {en: Repository and PDF, pt: Repositório e PDF}, url: "https://github.com/jlambert33/Apostila-IMS"}
 
   - id: students
-    title: Students
+    title: {en: Students, pt: Orientandos}
     blocks:
       - type: students
 
@@ -201,17 +263,21 @@ pages:
     title: Misc
     blocks:
       - type: lehmer
-        title: Lehmer code diagram
-        text: >
-          Type a permutation in one-line notation. Row $i$ has $\operatorname{code}(w)_i=\#\{j>i : w_j<w_i\}$
-          boxes, drawn from the bottom up, and the total number of boxes is the length $\ell(w)$.
+        title: {en: Lehmer code diagram, pt: Diagrama do código de Lehmer}
+        text:
+          en: >
+            Type a permutation in one-line notation. Row $i$ has $\operatorname{code}(w)_i=\#\{j>i : w_j<w_i\}$
+            boxes, drawn from the bottom up, and the total number of boxes is the length $\ell(w)$.
+          pt: >
+            Digite uma permutação na notação de uma linha. A fileira $i$ tem $\operatorname{code}(w)_i=\#\{j>i : w_j<w_i\}$
+            quadrados, desenhados de baixo para cima, e o total de quadrados é o comprimento $\ell(w)$.
         examples: ["41532", "3412", "2143", "654321"]
       - type: links
 
 # ------------------------------------------------------------------
 footer:
   lines:
-    - Office 311C
+    - {en: Office 311C, pt: Sala 311C}
   address: |
     Instituto de Ciências Exatas, UFF
     Rua Desembargador Ellis Hermydio Figueira, Aterrado
@@ -224,7 +290,10 @@ footer:
     src: assets/logo-uff.png
     alt: Universidade Federal Fluminense
     url: "https://www.uff.br/"
-  disclaimer: >
-    This page is not an official publication of UFF; its content has not been reviewed by the university
-    and the author is solely responsible for it. Esta página não é uma publicação oficial da UFF; seu
-    conteúdo não foi revisto pela universidade e é de inteira responsabilidade do autor.
+  disclaimer:
+    en: >
+      This page is not an official publication of UFF; its content has not been reviewed by the university
+      and the author is solely responsible for it.
+    pt: >
+      Esta página não é uma publicação oficial da UFF; seu conteúdo não foi revisto pela universidade e é
+      de inteira responsabilidade do autor.

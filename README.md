@@ -92,6 +92,25 @@ Sem esse campo, o site monta uma entrada a partir de título, ano, local de publ
 e da lista `bibauthors` (por exemplo `[Jordan Lambert, Lonardo Rabelo]`).
 Trabalhos em andamento não têm botão.
 
+## Duas línguas (EN e PT)
+
+Com `languages: [en, pt]` no `site.yml`, aparece um botão **EN/PT** no topo. Qualquer texto pode ser
+escrito uma vez só (aparece igual nas duas línguas) ou nas duas:
+
+```yaml
+title: {en: Research, pt: Pesquisa}
+text:
+  en: >
+    Text in English...
+  pt: >
+    Texto em português...
+```
+
+Um texto escrito em uma língua só aparece assim mesmo nas duas, então não é preciso traduzir tudo.
+As palavras do próprio site (Em breve, Slides, Contato...) já vêm nas duas línguas.
+Na primeira visita, o site abre na língua do navegador do visitante; depois, lembra a escolha.
+Para um site em uma língua só, use `languages: [pt]` ou `languages: [en]`.
+
 ## Cores, fontes e logo
 
 O `site.yml` já traz, em comentário, oito paletas de três cores testadas, sugestões de fontes do
