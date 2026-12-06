@@ -230,6 +230,9 @@ pages:
           - title: {en: Combinatorics of Coxeter groups, pt: Combinatória de grupos de Coxeter}
             accent: false
             text: {en: "Bruhat order, covering relations, Lehmer codes, signed permutations.", pt: "Ordem de Bruhat, relações de cobertura, códigos de Lehmer, permutações com sinal."}
+          - title: {en: Intersections of Schubert cells, pt: Interseções de células de Schubert}
+            accent: false
+            text: {en: "Topology of intersections of real Schubert cells, such as the number of their connected components.", pt: "Topologia das interseções de células de Schubert reais, como o número de componentes conexas."}
           - title: {en: Computation, pt: Computação}
             accent: false
             text: {en: "SageMath code for the homology of real flag manifolds, on GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology).", pt: "Código SageMath para a homologia de variedades flag reais, no GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology)."}
