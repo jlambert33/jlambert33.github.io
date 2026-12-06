@@ -108,12 +108,12 @@ pages:
             I work on the topology of real flag manifolds and the combinatorics of Coxeter groups:
             Bruhat order, signed permutations and pattern avoidance, usually with a computer close by
             running SageMath. BSc, MSc and PhD in mathematics from [UNICAMP](https://www.unicamp.br/)
-            (2010, 2013, 2017).
+            (2010, 2013, 2017), with a sandwich period at Ohio State University.
           pt: >
             Trabalho com a topologia de variedades flag reais e a combinatória de grupos de Coxeter:
             ordem de Bruhat, permutações com sinal e evitação de padrões, quase sempre com um computador
             por perto rodando SageMath. Bacharelado, mestrado e doutorado em matemática pela
-            [UNICAMP](https://www.unicamp.br/) (2010, 2013, 2017).
+            [UNICAMP](https://www.unicamp.br/) (2010, 2013, 2017), com período sanduíche na Ohio State University.
         buttons:
           - {label: jordanlambert@id.uff.br, url: "mailto:jordanlambert@id.uff.br", style: primary}
           - {label: {en: Publications, pt: Publicações}, url: "#publications"}
@@ -288,6 +288,7 @@ footer:
     - {label: "ICEx, Volta Redonda", url: "https://icex.sites.uff.br/"}
     - {label: GitHub, url: "https://github.com/jlambert33"}
     - {label: Lattes, url: "http://lattes.cnpq.br/4770822947608299"}
+    - {label: ORCID, url: "https://orcid.org/0000-0002-4677-6643"}
   logo:                                  # optional: put the file in assets/ and fill in src
     src: assets/logo-uff.png
     alt: Universidade Federal Fluminense

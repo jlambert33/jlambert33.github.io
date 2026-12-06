@@ -125,7 +125,7 @@ const B = {
       return L.length ? `${g.title ? `<h3 class="grp">${esc(g.title)}</h3>` : ''}<ol class="list">${L.map(item).join('')}</ol>` : ''; }).join('');
   },
   talks: b => {
-    const L = arr(D[b.from || 'talks']).slice().sort((x, y) => S0(y.date).localeCompare(S0(x.date))); if (!L.length) return '';
+    const L = arr(D[b.from || 'talks']).slice().sort((x, y) => (S0(y.date) || '9999').localeCompare(S0(x.date) || '9999'));   // talks without a date go first if (!L.length) return '';
     const n = new Date(), today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
     const L2 = b.limit ? L.slice(0, b.limit) : L;
     return `${head(b)}<ol class="list">${L2.map(k => { const d = S0(k.date), up = d.length >= 10 ? d > today : d.length === 4 && +d > n.getFullYear();

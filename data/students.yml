@@ -1,17 +1,30 @@
 # current and former students. info is free text (level, year, funding, thesis title...).
+# Any text can be written once or as {en: ..., pt: ...}.
 
 current:
-  - {name: Leonardo Vinicius Camargo Araújo, info: FAPERJ}
-  - {name: Paulo Estevão Botelho Brum, info: {en: "Co-advisor", pt: "Coorientação"}}
-  - {name: José Gabriel dos Santos Lemos, info: {en: "MSc, co-advisor, UFF", pt: "Mestrado, coorientação, UFF"}}
+  - name: Leonardo Vinicius Camargo Araujo
+    info: {en: "Undergraduate research, since 2024, FAPERJ. *A matemática da criptografia de chave pública*", pt: "Iniciação científica, desde 2024, FAPERJ. *A matemática da criptografia de chave pública*"}
+  - name: Paulo Estevão Botelho Brum
+    info: {en: Co-advisor, pt: Coorientação}
+  - name: José Gabriel dos Santos Lemos
+    info: {en: "MSc, co-advisor, UFF", pt: "Mestrado, coorientação, UFF"}
 
 former:
-  - {name: Tatiana Cruz da Silva, info: {en: "Undergraduate, 2025", pt: "Graduação, 2025"}}
-  - {name: Tommy Ottoni Silva, info: {en: "Undergraduate, 2024", pt: "Graduação, 2024"}}
-  - {name: Cristal Barboza, info: {en: "Undergraduate, 2023, FAPERJ", pt: "Graduação, 2023, FAPERJ"}}
-  - {name: Wladmir de Paula Candido, info: {en: "Undergraduate, 2022", pt: "Graduação, 2022"}}
-  - {name: Antonio Roberto, info: {en: "Undergraduate, 2022", pt: "Graduação, 2022"}}
-  - {name: João Marcos da Costa, info: {en: "Undergraduate, UFF, 2021", pt: "Graduação, UFF, 2021"}}
-  - {name: Luiz Guilherme de Souza, info: {en: "Undergraduate, UFF, 2020", pt: "Graduação, UFF, 2020"}}
-  - {name: Heber Teixeira, info: {en: "MSc, co-advisor, UFJF, 2019. *Relações de cobertura de permutações Grassmannianas*", pt: "Mestrado, coorientação, UFJF, 2019. *Relações de cobertura de permutações Grassmannianas*"}}
-  - {name: Sarah Ferreira, info: {en: "MSc, co-advisor, UFJF, 2018. *Combinatória das representações irredutíveis do grupo simétrico*", pt: "Mestrado, coorientação, UFJF, 2018. *Combinatória das representações irredutíveis do grupo simétrico*"}}
+  - name: Tatiana Cruz da Silva
+    info: {en: "Undergraduate thesis (TCC), 2025. *Equações diferenciais ordinárias aplicadas a problemas biológicos*", pt: "TCC, 2025. *Equações diferenciais ordinárias aplicadas a problemas biológicos*"}
+  - name: Tommy Ottoni Silva
+    info: {en: "Undergraduate research, 2024. *Geometria e topologia dos nós*", pt: "Iniciação científica, 2024. *Geometria e topologia dos nós*"}
+  - name: Wladmir de Paula Cândido
+    info: {en: "Undergraduate thesis (TCC), 2022. *Classificação de álgebras de Lie solúveis*", pt: "TCC, 2022. *Classificação de álgebras de Lie solúveis*"}
+  - name: Antonio Roberto Ribeiro de Oliveira
+    info: {en: "Undergraduate thesis (TCC), 2022. *Representações irredutíveis do grupo simétrico via politabloides*", pt: "TCC, 2022. *Representações irredutíveis do grupo simétrico via politabloides*"}
+  - name: João Marcos de Siqueira da Costa
+    info: {en: "Undergraduate thesis (TCC), 2021. *Geometria projetiva e o problema das 4 retas*", pt: "TCC, 2021. *Geometria projetiva e o problema das 4 retas*"}
+  - name: Cristal Barboza Furtuoso de Jesus
+    info: {en: "Undergraduate research, 2020, FAPERJ. *Grupo simétrico e permutações vexillary*", pt: "Iniciação científica, 2020, FAPERJ. *Grupo simétrico e permutações vexillary*"}
+  - name: Luiz Guilherme Santini de Souza
+    info: {en: "Undergraduate research, 2019. *Introdução à teoria de Lie*", pt: "Iniciação científica, 2019. *Introdução à teoria de Lie*"}
+  - name: Heber Cristina Teixeira
+    info: {en: "MSc, co-advisor, UFJF, 2019. *Relações de cobertura de permutações Grassmannianas*", pt: "Mestrado, coorientação, UFJF, 2019. *Relações de cobertura de permutações Grassmannianas*"}
+  - name: Sarah Ribeiro de Jesus Ferreira
+    info: {en: "MSc, co-advisor, UFJF, 2018. *Combinatória das representações irredutíveis do grupo simétrico*", pt: "Mestrado, coorientação, UFJF, 2018. *Combinatória das representações irredutíveis do grupo simétrico*"}

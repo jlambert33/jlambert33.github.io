@@ -1,14 +1,80 @@
 # One entry per talk, in any order (the site sorts them, newest first).
-# date: YYYY or YYYY-MM-DD. A future date is marked "Upcoming" automatically.
-# slides and video are optional links.
+# date: "YYYY", "YYYY-MM" or "YYYY-MM-DD" (in quotes). A future full date is marked "Upcoming".
+# event and place are free text; slides and video are optional links.
+# Any text can be written once or as {en: ..., pt: ...}.
+
+- date: "2026-12"
+  title: The Bruhat order on symmetric groups via intrinsic coverings of compositions
+  event: IV BMLNS, Brazilian Meeting on Loops and Nonassociative Systems
 
 - date: ""
   title: Poincaré polynomials of real flag manifolds
   event: SIMPLIE
   place: Maringá
-  slides: ""
 
 - date: ""
   title: Poincaré polynomials of real flag manifolds
   event: Universidade de Brasília
   place: Brasília
+
+- date: "2025"
+  title: Espaços vetoriais, variedades flag e permutações
+  event: {en: Seminar, pt: Seminário}
+
+- date: "2025"
+  title: "Permutações e simetria: uma introdução à ordem de Bruhat"
+  event: {en: Seminar, pt: Seminário}
+
+- date: "2024"
+  title: A geometria do ladrilhamento e o chapéu de Einstein
+  event: {en: Seminar, pt: Seminário}
+
+- date: "2024"
+  title: Theta-vexillary signed permutations
+  event: {en: Seminar, pt: Seminário}
+
+- date: "2023"
+  title: A geometria do ladrilhamento e o chapéu de Einstein
+  event: {en: Symposium, pt: Simpósio}
+
+- date: "2023"
+  title: Poincaré polynomial of flag manifolds for some split real forms
+  event: VIII School and Workshop on Lie Theory
+
+- date: "2020"
+  title: Coeficientes do operador fronteira e homologia de variedades flag de tipo A
+  event: {en: Seminar, pt: Seminário}
+
+- date: "2019"
+  title: Introdução ao LaTeX
+  event: V Simpósio de Matemática do Sul Fluminense
+  place: Volta Redonda
+
+- date: "2019"
+  title: Uma abordagem de variedades flag via combinatória de permutações
+  event: {en: "Short course, XI Summer Workshop in Mathematics", pt: "Minicurso, XI Summer Workshop in Mathematics"}
+
+- date: "2019"
+  title: Topology of flag manifolds via combinatorics of Weyl groups
+  event: {en: "VI School and Workshop on Lie Theory (with L. Rabelo)", pt: "VI School and Workshop on Lie Theory (com L. Rabelo)"}
+
+- date: "2016"
+  title: Half-shifted Young diagrams and homology of isotropic Grassmannians
+  event: VI Latin American Conference on Lie Groups and Geometry
+
+- date: "2016"
+  title: Theta-vexillary signed permutations
+  event: Great Plains Combinatorics Conference
+
+- date: "2014"
+  title: Característica de Euler de variedades flag reais
+  event: III Escola e Workshop em Teoria de Lie
+
+- date: "2012"
+  title: Decomposição celular de espaços homogêneos
+  event: II Escola e Workshop de Teoria de Lie
+
+- date: "2010"
+  title: Curvatura e nós
+  event: XVIII Congresso Interno de Iniciação Científica da UNICAMP
+  place: Campinas
