@@ -1,0 +1,16 @@
+# Groups of links for the "links" block. Add or remove groups and items freely.
+
+groups:
+  - title: Tools I use
+    items:
+      - {name: FindStat, url: "https://www.findstat.org/", text: "A database of combinatorial statistics and maps, many of them on permutations, connected to SageMath."}
+      - {name: OEIS, url: "https://oeis.org/", text: "The On-Line Encyclopedia of Integer Sequences. The first stop after counting anything."}
+      - {name: Database of Permutation Pattern Avoidance, url: "https://math.depaul.edu/bridget/patterns.html", text: "Bridget Tenner's catalogue of permutation classes defined by patterns, vexillary ones included."}
+      - {name: SageMath documentation, url: "https://doc.sagemath.org/", text: "Reference and tutorials for the system behind most of my computations."}
+      - {name: CoCalc, url: "https://cocalc.com/", text: "SageMath in the browser, no installation needed. Good for a first contact with computer algebra."}
+  - title: For the curious
+    items:
+      - {name: Numberphile, url: "https://www.youtube.com/@numberphile", text: "Videos about numbers, for students and anyone curious."}
+      - {name: 3Blue1Brown, url: "https://www.youtube.com/@3blue1brown", text: "Animated explanations where the picture comes first: linear algebra, calculus, topology and more."}
+      - {name: Mathologer, url: "https://www.youtube.com/@Mathologer", text: "Beautiful proofs, explained step by step."}
+      - {name: Quanta Magazine, url: "https://www.quantamagazine.org/mathematics/", text: "Well-written stories about current research in mathematics."}

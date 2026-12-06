@@ -1,0 +1,19 @@
+# One entry per semester. Write the semester in quotes, as "2026.1".
+# The site groups semesters by year, newest first, and highlights the most recent year.
+
+- {semester: "2026.1", courses: [Cálculo Diferencial e Integral II, Geometria Diferencial]}
+- {semester: "2025.2", courses: [Equações Diferenciais, Geometria Diferencial]}
+- {semester: "2025.1", courses: [Equações Diferenciais, Geometria Diferencial]}
+- {semester: "2024.2", courses: [Equações Diferenciais, "Análise III (ℝⁿ)"]}
+- {semester: "2024.1", courses: [Equações Diferenciais, "Tópicos Especiais em Geometria: grupos e álgebras de Lie matriciais"]}
+- {semester: "2023.2", courses: [Introdução à Matemática Superior, Geometria Diferencial]}
+- {semester: "2023.1", courses: [Introdução à Matemática Superior, Geometria Diferencial]}
+- {semester: "2022.2", courses: [Introdução à Teoria dos Números, Cálculo Diferencial e Integral II]}
+- {semester: "2022.1", courses: [Introdução à Matemática Superior, Cálculo Diferencial e Integral II]}
+- {semester: "2021.2", courses: [Equações Diferenciais, Cálculo Diferencial e Integral II]}
+- {semester: "2021.1", courses: [Equações Diferenciais, Cálculo Diferencial e Integral II]}
+- {semester: "2020.2", courses: [Equações Diferenciais, Cálculo Diferencial e Integral II]}
+- {semester: "2020.1", courses: [Equações Diferenciais, Cálculo Diferencial e Integral II]}
+- {semester: "2019.2", courses: [Cálculo Diferencial e Integral II, Geometria Diferencial I]}
+- {semester: "2019.1", courses: [Introdução à Matemática Superior]}
+- {semester: "2018.2", courses: ["Geometria Diferencial (MSc, UFJF)"]}

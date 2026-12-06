@@ -1,0 +1,101 @@
+# One entry per item. type: article | preprint | thesis | progress
+# links: any labels you like, each with a URL (arXiv, DOI, PDF, Code...).
+# status: a short note shown in the accent colour, such as "To appear in ...".
+# bibtex: optional. Paste the entry from MathSciNet, zbMATH, arXiv or the journal (after "bibtex: |",
+#         indented). Without it, the BibTeX button builds an entry from the fields above.
+# bibauthors: optional full author list for the automatic entry, e.g. [Jordan Lambert, Lonardo Rabelo].
+
+- type: article
+  year: 2026
+  title: The Bruhat order on symmetric groups via intrinsic coverings of compositions
+  authors: with L. Rabelo
+  bibauthors: [Jordan Lambert, Lonardo Rabelo]
+  venue: Australas. J. Combin. 95(2) (2026), 257–282
+  links:
+    arXiv: https://arxiv.org/abs/2202.00835
+
+- type: article
+  year: 2022
+  title: A correspondence between boundary coefficients of real flag manifolds and height of roots
+  authors: with L. Rabelo
+  bibauthors: [Jordan Lambert, Lonardo Rabelo]
+  venue: J. Lie Theory 32(2) (2022), 431–446
+  links:
+    DOI: https://doi.org/10.5802/jolt.1237
+    arXiv: https://arxiv.org/abs/2009.05114
+  bibtex: |
+    @article{JOLT_2022_32_2_a5,
+      author = {J. Lambert and L. Rabelo},
+      title = {A {Correspondence} {Between} {Boundary} {Coefficients} of {Real} {Flag} {Manifolds} and {Height} of {Roots}},
+      journal = {Journal of Lie Theory},
+      pages = {431--446},
+      year = {2022},
+      volume = {32},
+      number = {2},
+      doi = {10.5802/jolt.1237},
+      zbl = {1485.57031},
+      url = {https://jolt.centre-mersenne.org/articles/10.5802/jolt.1237/}
+    }
+
+- type: article
+  year: 2022
+  title: Integral homology of real isotropic and odd orthogonal Grassmannians
+  authors: with L. Rabelo
+  bibauthors: [Jordan Lambert, Lonardo Rabelo]
+  venue: Osaka J. Math. 59(4) (2022), 853–880
+  links:
+    DOI: https://doi.org/10.18910/89332
+    arXiv: https://arxiv.org/abs/1604.02177
+
+- type: article
+  year: 2019
+  title: Covering relations of k-Grassmannian permutations of type B
+  authors: with L. Rabelo
+  bibauthors: [Jordan Lambert, Lonardo Rabelo]
+  venue: Australas. J. Combin. 75 (2019), 73–95
+  links:
+    Journal: https://ajc.maths.uq.edu.au/
+
+- type: article
+  year: 2018
+  title: Theta-vexillary signed permutations
+  venue: Electron. J. Combin. 25(4) (2018), P4.53
+  links:
+    arXiv: https://arxiv.org/abs/1807.08797
+    Pattern database P0054: https://math.depaul.edu/~bridget/cgi-bin/dppa.cgi?choice=3&search=P0054
+
+- type: preprint
+  year: 2026
+  title: Integral homology and Poincaré polynomials of classical and exceptional real flag manifolds
+  authors: with L. Rabelo
+  bibauthors: [Jordan Lambert, Lonardo Rabelo]
+  links:
+    arXiv: https://arxiv.org/abs/2605.04944
+    SageMath code: https://github.com/jlambert33/FlagManifoldTopology
+
+- type: preprint
+  year: 2023
+  title: On the computation of homology of type A real flag manifolds
+  authors: with L. Rabelo
+  bibauthors: [Jordan Lambert, Lonardo Rabelo]
+  status: To appear in Tohoku Math. J.
+  links:
+    arXiv: https://arxiv.org/abs/2306.01127
+
+- type: thesis
+  year: 2017
+  title: Combinatorics on Schubert varieties
+  venue: PhD thesis, UNICAMP
+
+- type: thesis
+  year: 2013
+  title: Decomposições celulares de espaços homogêneos
+  venue: MSc thesis, UNICAMP
+
+- type: progress
+  title: Connected components of intersections of two real Bruhat cells
+  authors: with E. Alves and G. Leal
+
+- type: progress
+  title: Amenable signed permutations
+  authors: with M. Schnoor

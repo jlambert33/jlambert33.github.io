@@ -1,0 +1,17 @@
+# current and former students. info is free text (level, year, funding, thesis title...).
+
+current:
+  - {name: Leonardo Vinicius Camargo Araújo, info: FAPERJ}
+  - {name: Paulo Estevão Botelho Brum, info: Co-advisor}
+  - {name: José Gabriel dos Santos Lemos, info: "MSc, co-advisor, UFF"}
+
+former:
+  - {name: Tatiana Cruz da Silva, info: "Undergraduate, 2025"}
+  - {name: Tommy Ottoni Silva, info: "Undergraduate, 2024"}
+  - {name: Cristal Barboza, info: "Undergraduate, 2023, FAPERJ"}
+  - {name: Wladmir de Paula Candido, info: "Undergraduate, 2022"}
+  - {name: Antonio Roberto, info: "Undergraduate, 2022"}
+  - {name: João Marcos da Costa, info: "Undergraduate, UFF, 2021"}
+  - {name: Luiz Guilherme de Souza, info: "Undergraduate, UFF, 2020"}
+  - {name: Heber Teixeira, info: "MSc, co-advisor, UFJF, 2019. *Relações de cobertura de permutações Grassmannianas*"}
+  - {name: Sarah Ferreira, info: "MSc, co-advisor, UFJF, 2018. *Combinatória das representações irredutíveis do grupo simétrico*"}

@@ -1,0 +1,230 @@
+# ------------------------------------------------------------------
+#  site.yml: settings and pages of the site.
+#  Edit the text between quotes or after the colons. Keep the indentation (spaces, not tabs).
+#  Formulas: $...$ inline and $$...$$ on their own paragraph (LaTeX, rendered by KaTeX).
+#  Text fields accept **bold**, *italic*, [link](https://...) and lists with "- ".
+# ------------------------------------------------------------------
+
+name: Jordan Lambert
+title: Jordan Lambert                 # browser tab title
+description: Jordan Lambert, Department of Mathematics, ICEx, Universidade Federal Fluminense.
+lang: en
+email: jordanlambert@id.uff.br
+favicon: assets/favicon.svg
+
+# Three colours: main (light background), secondary (dark text and footer), accent (highlights).
+# To try another palette, comment these three lines (put # in front) and uncomment one set below.
+# All sets were checked for contrast: text on the background and white text on the accent.
+colors:
+  light: "#fbfbf9"      # Graphite and orange
+  dark: "#1e2533"
+  accent: "#e8632b"
+#  light: "#f7f9fc"     # Navy and coral
+#  dark: "#13294b"
+#  accent: "#e0552f"
+#  light: "#f8faf9"     # Petrol and terracotta
+#  dark: "#12343b"
+#  accent: "#c4513a"
+#  light: "#fbf9f7"     # Wine and gold
+#  dark: "#3b1f2b"
+#  accent: "#a8701a"
+#  light: "#fafafa"     # Charcoal and blue
+#  dark: "#1f2328"
+#  accent: "#2463d8"
+#  light: "#f7faf7"     # Forest and magenta
+#  dark: "#1f3a2d"
+#  accent: "#c2185b"
+#  light: "#f8fafb"     # Slate and teal
+#  dark: "#1c2733"
+#  accent: "#0f8a8a"
+#  light: "#faf9fb"     # Plum and mustard
+#  dark: "#2d2340"
+#  accent: "#b5651d"
+
+# Fonts from Google Fonts (https://fonts.google.com). Leave commented to keep Manrope + Inter.
+# Some pairs that work well: Manrope + Inter, "Source Serif 4" + "Source Sans 3",
+# "IBM Plex Sans" + "IBM Plex Sans", Lora + "Open Sans", "Space Grotesk" + Inter.
+# fonts:
+#   heading: Manrope
+#   body: Inter
+
+# Optional logo at the top left, before your name (for example, the university logo).
+# src is used on the light theme and src_dark on the dark theme (a white version).
+# Download the files from your university (UFF: https://www.uff.br/comunicacao/logotipos-da-uff/)
+# and put them in assets/.
+# header_logo:
+#   src: assets/logo-uff-azul.png
+#   src_dark: assets/logo-uff.png
+#   alt: Universidade Federal Fluminense
+#   show_name: true          # false shows only the logo
+
+# Data files used by the publications, talks, teaching, students and links blocks.
+data:
+  publications: data/publications.yml
+  talks: data/talks.yml
+  teaching: data/teaching.yml
+  students: data/students.yml
+  links: data/links.yml
+
+# Words used by the site (translate if your site is in Portuguese).
+labels:
+  upcoming: Upcoming
+  slides: Slides
+  current: Current
+  former: Former
+  contact: Contact
+  bibtex: BibTeX
+  copied: Copied to the clipboard
+
+# ------------------------------------------------------------------
+#  Pages: each one has an id (used in the address, #id), a title (menu) and a list of blocks.
+#  The first page is the home page. A page or block with "hide: true" is not shown.
+#  A block whose data file is empty disappears by itself, and so does a page with no blocks left.
+#  Block types: profile, text, cards, callout, image, publications, talks, teaching,
+#               students, links, bruhat, lehmer, html. See README.md.
+# ------------------------------------------------------------------
+pages:
+
+  - id: home
+    title: Home
+    blocks:
+      - type: profile
+        # photo: assets/foto.jpg        # optional round photo above your name
+        subtitle: |
+          Assistant professor · Department of Mathematics, ICEx
+          Universidade Federal Fluminense, Volta Redonda
+        text: >
+          I work on the topology of real flag manifolds and the combinatorics of Coxeter groups:
+          Bruhat order, signed permutations and pattern avoidance, usually with a computer close by
+          running SageMath. BSc, MSc and PhD in mathematics from [UNICAMP](https://www.unicamp.br/)
+          (2010, 2013, 2017).
+        buttons:
+          - {label: jordanlambert@id.uff.br, url: "mailto:jordanlambert@id.uff.br", style: primary}
+          - {label: Publications, url: "#publications"}
+          - {label: GitHub, url: "https://github.com/jlambert33"}
+        aside: {type: bruhat, n: 4, start: "3412"}
+
+      - type: image                     # put the photo in assets/ and fill in src
+        hide: true
+        src: assets/uff.jpg
+        alt: Campus of UFF in Volta Redonda
+        caption: Instituto de Ciências Exatas, UFF, Volta Redonda
+        credit: "Photo: UFF"
+        height: 300
+
+      - type: cards
+        items:
+          - title: A formula I like
+            text: |
+              Over $\mathbb{Z}_2$, the real flag manifold of $\mathbb{R}^n$ has Poincaré polynomial
+
+              $$P(t)=\sum_{w\in S_n} t^{\ell(w)}=\prod_{k=1}^{n}\bigl(1+t+\cdots+t^{k-1}\bigr)=[n]_t!\,,$$
+
+              since every boundary coefficient $c(w,w')\in\{0,\pm2\}$ vanishes mod 2. For $n=4$ these are the
+              row sizes of the diagram above: $1+3t+5t^2+6t^3+5t^4+3t^5+t^6$. Over $\mathbb{Z}$ the coefficients
+              $\pm2$ create torsion, and computing them is much of my work with L. Rabelo.
+            links:
+              - {label: "arXiv:2605.04944", url: "https://arxiv.org/abs/2605.04944"}
+          - title: Vexillary permutations
+            text: |
+              A permutation is vexillary when it avoids the pattern 2143: no $i<j<k<l$ with
+              $w_j<w_i<w_l<w_k$. By Lascoux–Schützenberger and Stanley, these are exactly the permutations
+              whose Stanley symmetric function is a single Schur function,
+
+              $$w \text{ avoids } 2143 \iff F_w = s_{\lambda(w)}.$$
+
+              In $S_4$ every element is vexillary except 2143; tap it in the diagram. For signed permutations,
+              the theta-vexillary ones index degeneracy loci of types B and C, and I characterized them by
+              corners of the Rothe diagram and by avoidance of thirteen signed patterns.
+            links:
+              - {label: "Electron. J. Combin. 25(4), P4.53", url: "https://arxiv.org/abs/1807.08797"}
+              - {label: "Pattern database P0054", url: "https://math.depaul.edu/~bridget/cgi-bin/dppa.cgi?choice=3&search=P0054"}
+
+      - type: callout
+        title: Para estudantes
+        text: >
+          Oriento iniciação científica e TCC em temas variados de álgebra, geometria, análise e
+          combinatória. Se você já tem um assunto em mente, ou quer descobrir um, me escreva e
+          conversamos sobre um projeto que combine com você.
+        button: {label: jordanlambert@id.uff.br, url: "mailto:jordanlambert@id.uff.br"}
+
+  - id: research
+    title: Research
+    blocks:
+      - type: text
+        text: |
+          A real flag manifold is a homogeneous space $\mathbb{F}_\Theta = G/P_\Theta$, with $G$ a real
+          semisimple Lie group and $P_\Theta$ a parabolic subgroup. Its Schubert cells are indexed by the
+          Weyl group $W$, and the cellular boundary map has coefficients
+
+          $$\partial\, \mathcal{S}_w=\sum_{w' \lessdot w} c(w,w')\,\mathcal{S}_{w'},\qquad c(w,w')\in\{0,\pm 2\}.$$
+
+          Much of my work, with Lonardo Rabelo, turns this into combinatorics: formulas for $c(w,w')$
+          through heights of roots, the integral homology of isotropic and orthogonal Grassmannians, and
+          Poincaré polynomials of classical and exceptional real flag manifolds, computed and checked in SageMath.
+
+          On the combinatorial side I study the Bruhat order on Coxeter groups, Grassmannian and signed
+          permutations, and pattern avoidance, such as theta-vexillary and amenable signed permutations.
+      - type: cards
+        items:
+          - {title: Topology of flag manifolds, accent: false, text: "Cellular homology, boundary coefficients, Poincaré polynomials over $\\mathbb{Z}$ and $\\mathbb{Z}_2$."}
+          - {title: Combinatorics of Coxeter groups, accent: false, text: "Bruhat order, covering relations, Lehmer codes, signed permutations."}
+          - {title: Computation, accent: false, text: "SageMath code for the homology of real flag manifolds, on GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology)."}
+      - type: talks
+        title: Talks
+
+  - id: publications
+    title: Publications
+    blocks:
+      - type: publications
+        groups:
+          - {type: article, title: ""}
+          - {type: preprint, title: Preprints}
+          - {type: thesis, title: Theses}
+          - {type: progress, title: Work in progress}
+
+  - id: teaching
+    title: Teaching
+    blocks:
+      - type: teaching
+      - type: callout
+        title: Lecture notes
+        text: Introdução à Matemática Superior (in Portuguese).
+        button: {label: Repository and PDF, url: "https://github.com/jlambert33/Apostila-IMS"}
+
+  - id: students
+    title: Students
+    blocks:
+      - type: students
+
+  - id: misc
+    title: Misc
+    blocks:
+      - type: lehmer
+        title: Lehmer code diagram
+        text: >
+          Type a permutation in one-line notation. Row $i$ has $\operatorname{code}(w)_i=\#\{j>i : w_j<w_i\}$
+          boxes, drawn from the bottom up, and the total number of boxes is the length $\ell(w)$.
+        examples: ["41532", "3412", "2143", "654321"]
+      - type: links
+
+# ------------------------------------------------------------------
+footer:
+  lines:
+    - Office 311C
+  address: |
+    Instituto de Ciências Exatas, UFF
+    Rua Desembargador Ellis Hermydio Figueira, Aterrado
+    Volta Redonda, RJ, 27213-145
+  links:
+    - {label: Universidade Federal Fluminense, url: "https://www.uff.br/"}
+    - {label: "ICEx, Volta Redonda", url: "https://icex.sites.uff.br/"}
+    - {label: GitHub, url: "https://github.com/jlambert33"}
+  logo:                                  # optional: put the file in assets/ and fill in src
+    src: assets/logo-uff.png
+    alt: Universidade Federal Fluminense
+    url: "https://www.uff.br/"
+  disclaimer: >
+    This page is not an official publication of UFF; its content has not been reviewed by the university
+    and the author is solely responsible for it. Esta página não é uma publicação oficial da UFF; seu
+    conteúdo não foi revisto pela universidade e é de inteira responsabilidade do autor.
