@@ -19,11 +19,13 @@
 
 - date: "2025"
   title: Espaços vetoriais, variedades flag e permutações
-  event: {en: Seminar, pt: Seminário}
+  event: {en: "Seminar, Department of Mathematics, ICEx/UFF", pt: "Seminário, Departamento de Matemática, ICEx/UFF"}
+  place: Volta Redonda
 
 - date: "2025"
   title: "Permutações e simetria: uma introdução à ordem de Bruhat"
-  event: {en: Seminar, pt: Seminário}
+  event: {en: "Seminar, Graduate Program in Computational Modeling, Escola de Engenharia/UFF", pt: "Seminário, Mestrado em Modelagem Computacional, Escola de Engenharia/UFF"}
+  place: Volta Redonda
 
 - date: "2024"
   title: A geometria do ladrilhamento e o chapéu de Einstein
