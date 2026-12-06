@@ -200,7 +200,7 @@ function lehmer(id, start) {
     const t = pw.value.replace(/\D/g, ''), w = t.split('').map(Number), n = w.length;
     if (!(n > 0 && w.every(x => x >= 1 && x <= n) && new Set(w).size === n)) { er.textContent = n ? T.permuse.replace('N', n) : T.permhelp; return; }
     er.textContent = ''; const c = code(w);
-    dg.innerHTML = w.map((x, i) => `<div class="row"><span>${i + 1}</span><div class="c">${Array.from({length: n - 1 - i}, (_, k) => `<i class="${k < c[i] ? 'f' : ''}${k < c[i] && k === c[i] - 1 ? ' k' : ''}"></i>`).join('')}</div><em>${c[i]}</em></div>`).join('');
+    dg.innerHTML = w.map((x, i) => `<div class="row"><span>${i + 1}</span><div class="c">${Array.from({length: n - 1 - i}, (_, k) => `<i class="${k < c[i] ? 'f' : ''}"></i>`).join('')}</div><em>${c[i]}</em></div>`).join('');
     tex(lr, `w=${t},\\quad \\operatorname{code}(w)=(${c.join(',')}),\\quad \\ell(w)=${len(w)}`);
   };
   pw.value = start; pw.addEventListener('input', go);

@@ -124,12 +124,11 @@ h3.grp{font-size:20px;margin:8px 0 6px}
 .lc input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .lc button{font:500 14px var(--fb);min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .lc button:hover,.lc button:focus-visible{border-color:var(--acc)}
-.dg{display:flex;flex-direction:column-reverse;gap:4px;max-width:520px}
+.dg{display:flex;flex-direction:column-reverse;gap:0;max-width:520px}
 .row{display:grid;grid-template-columns:2.4em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
-.row .c{display:flex;gap:4px}
-.row .c i{width:clamp(18px,4.4vw,30px);aspect-ratio:1;border-radius:5px;border:1px solid var(--line);background:var(--card)}
-.row .c i.f{background:var(--solid);border-color:var(--solid)}
-.row .c i.f.k{background:var(--acc);border-color:var(--acc)}
+.row .c{display:flex;gap:0;padding:0 1px 1px 0}
+.row .c i{width:clamp(20px,4.6vw,32px);aspect-ratio:1;border:1px solid var(--line);background:var(--card);margin:0 -1px -1px 0}
+.row .c i.f{background:var(--solid);border-color:var(--bg);position:relative}
 .row span{color:var(--mute)}
 .row em{font-style:normal;font-weight:600;text-align:right}
 .warn{color:var(--acc2);font-size:14px;min-height:1.4em;margin:0}
