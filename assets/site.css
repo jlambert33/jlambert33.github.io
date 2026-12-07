@@ -68,6 +68,9 @@ button.chip[aria-expanded=true]{border-color:var(--acc);color:var(--acc2)}
 .prof h1{font-size:clamp(40px,5.2vw,62px);margin-bottom:12px}
 .prof .sub{color:var(--mute);margin:0 0 20px}
 .prof .ph{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:18px;border:1px solid var(--line)}
+.pf{margin-top:26px;max-width:30em}
+.pf .eq{margin:0 0 6px}
+.pf p{margin:0;font-size:14px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px}
 @media(max-width:860px){.prof{grid-template-columns:minmax(0,1fr)}}
 

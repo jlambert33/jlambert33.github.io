@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jordan Lambert</title>
+<script>
+/* Old addresses of the previous site (Google Sites) are sent to the matching page here. */
+(function () {
+  var map = {'main': 'home', 'research-and-publications': 'publications', 'publications': 'publications',
+             'research': 'research', 'teaching': 'teaching', 'students': 'students', 'misc': 'misc'};
+  var p = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
+  location.replace('/' + (map[p] ? '#' + map[p] : ''));
+})();
+</script>
+</head>
+<body><p><a href="/">Jordan Lambert</a></p></body>
+</html>

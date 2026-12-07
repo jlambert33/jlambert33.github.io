@@ -108,7 +108,7 @@ const B = {
   profile: b => {
     const btns = arr(b.buttons).map(x => `<a class="btn${x.style === 'primary' ? ' p' : x.style === 'accent' ? ' a' : ''}" href="${url(x.url)}">${esc(x.label)}</a>`).join('');
     const side = b.aside ? render(b.aside) : '';
-    return `<div class="prof${side ? '' : ' solo'}"><div>${b.photo ? `<img class="ph" src="${url(b.photo)}" alt="${esc(b.name || S.name)}">` : ''}<h1>${esc(b.name || S.name)}</h1>${b.subtitle ? `<p class="sub">${inl(b.subtitle).replace(/\n/g, '<br>')}</p>` : ''}<div class="md">${md(b.text)}</div>${btns ? `<div class="btns">${btns}</div>` : ''}</div>${side}</div>`;
+    return `<div class="prof${side ? '' : ' solo'}"><div>${b.photo ? `<img class="ph" src="${url(b.photo)}" alt="${esc(b.name || S.name)}">` : ''}<h1>${esc(b.name || S.name)}</h1>${b.subtitle ? `<p class="sub">${inl(b.subtitle).replace(/\n/g, '<br>')}</p>` : ''}<div class="md">${md(b.text)}</div>${btns ? `<div class="btns">${btns}</div>` : ''}${b.formula ? `<div class="pf"><div class="eq">${esc(`$$${S0(b.formula)}$$`)}</div>${b.formula_note ? `<p class="mute">${inl(b.formula_note)}</p>` : ''}</div>` : ''}</div>${side}</div>`;
   },
   text: b => `${head(b)}<div class="md">${md(b.text)}</div>`,
   cards: b => arr(b.items).length ? `${head(b)}<div class="cards">${arr(b.items).map(c => `<div class="card${c.accent === false ? '' : ' acc'}">${c.title ? `<h3>${inl(c.title)}</h3>` : ''}<div class="md">${md(c.text)}</div>${c.links ? `<p class="foot-l">${arr(c.links).map(l => `<a href="${url(l.url)}">${esc(l.label)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>` : '',
