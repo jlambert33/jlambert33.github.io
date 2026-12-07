@@ -151,6 +151,12 @@ python3 -m http.server
 
 Depois acesse http://localhost:8000.
 
+## Depois de atualizar o código
+
+Quando trocar `assets/site.js` ou `assets/site.css`, mude também o número `?v=...` que aparece depois
+deles no `index.html` (qualquer número novo serve). Assim o navegador dos visitantes busca a versão nova
+em vez de usar a antiga guardada na memória. Para mudanças só em `data/`, não é preciso.
+
 ## Compartilhar com colegas
 
 Marque o repositório como *Template repository* em **Settings**.
