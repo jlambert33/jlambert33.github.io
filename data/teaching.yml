@@ -1,6 +1,7 @@
 # One entry per semester. Write the semester in quotes, as "2026.1".
 # The site groups semesters by year, newest first, and highlights the most recent year.
 
+- {semester: "2026.2", courses: [Cálculo Diferencial e Integral II, Geometria Diferencial]}
 - {semester: "2026.1", courses: [Cálculo Diferencial e Integral II, Geometria Diferencial]}
 - {semester: "2025.2", courses: [Equações Diferenciais, Geometria Diferencial]}
 - {semester: "2025.1", courses: [Equações Diferenciais, Geometria Diferencial]}

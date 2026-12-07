@@ -4,12 +4,12 @@
 current:
   - name: Leonardo Vinicius Camargo Araujo
     info: {en: "Undergraduate research, since 2024, FAPERJ. *A matemática da criptografia de chave pública*", pt: "Iniciação científica, desde 2024, FAPERJ. *A matemática da criptografia de chave pública*"}
-  - name: Paulo Estevão Botelho Brum
-    info: {en: Co-advisor, pt: Coorientação}
   - name: José Gabriel dos Santos Lemos
     info: {en: "MSc, co-advisor, UFF", pt: "Mestrado, coorientação, UFF"}
 
 former:
+  - name: Paulo Estevão Botelho Brum
+    info: {en: "Undergraduate thesis (TCC), co-advisor, 2026. *A construção de Pontryagin*", pt: "TCC, coorientação, 2026. *A construção de Pontryagin*"}
   - name: Tatiana Cruz da Silva
     info: {en: "Undergraduate thesis (TCC), 2025. *Equações diferenciais ordinárias aplicadas a problemas biológicos*", pt: "TCC, 2025. *Equações diferenciais ordinárias aplicadas a problemas biológicos*"}
   - name: Tommy Ottoni Silva
