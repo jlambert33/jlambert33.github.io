@@ -119,13 +119,6 @@ pages:
           - {label: {en: Publications, pt: Publicações}, url: "#publications"}
           - {label: GitHub, url: "https://github.com/jlambert33"}
           - {label: Lattes, url: "http://lattes.cnpq.br/4770822947608299"}
-        # a formula shown under the buttons (LaTeX, without the $$), with a short note below it
-        formula:
-          en: \mu(u,w) = (-1)^{\ell(w)-\ell(u)} \quad \text{for } u \le w
-          pt: \mu(u,w) = (-1)^{\ell(w)-\ell(u)} \quad \text{para } u \le w
-        formula_note:
-          en: "The Möbius function of the Bruhat order (Verma, 1971): every interval $[u,w]$ is Eulerian. Tap an element in the diagram to see an interval $[e,w]$."
-          pt: "A função de Möbius da ordem de Bruhat (Verma, 1971): todo intervalo $[u,w]$ é euleriano. Toque em um elemento do diagrama para ver um intervalo $[e,w]$."
         aside: {type: bruhat, n: 4, start: "3412"}
 
       - type: image                     # put the photo in assets/ and fill in src
@@ -138,7 +131,7 @@ pages:
 
       - type: cards
         items:
-          - title: {en: A formula I like, pt: Uma fórmula de que gosto}
+          - title: {en: An interesting formula, pt: Uma fórmula interessante}
             text:
               pt: |
                 Sobre $\mathbb{Z}_2$, a variedade flag real de $\mathbb{R}^n$ tem polinômio de Poincaré
