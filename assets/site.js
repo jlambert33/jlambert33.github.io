@@ -169,8 +169,8 @@ function bruhat(id, n, start, b) {
   const s = $(id), rd = $(id + 'r'); if (!s) return;
   const Sn = perms([...Array(n)].map((_, i) => i + 1)), key = w => w.join(''), top = n * (n - 1) / 2;
   const rk = [...Array(top + 1)].map(() => []); Sn.forEach(w => rk[len(w)].push(w)); rk.forEach(r => r.sort((a, c) => key(a) < key(c) ? -1 : 1));
-  /* S4: the classical drawing (rows of 1, 3, 5, 6, 5, 3, 1 on a square lattice) in this order */
-  const ORD4 = [['1234'], ['1243', '1324', '2134'], ['1423', '1342', '2143', '3124', '2314'], ['1432', '4123', '2413', '3142', '3214', '2341'], ['4132', '4213', '3412', '2431', '3241'], ['4312', '4231', '3421'], ['4321']];
+  /* S4: order of the elements in each row */
+  const ORD4 = [['1234'], ['1243', '1324', '2134'], ['1423', '1342', '2143', '3124', '2314'], ['4123', '1432', '2413', '3142', '3214', '2341'], ['4132', '4213', '3412', '2431', '3241'], ['4312', '4231', '3421'], ['4321']];
   if (n === 4) rk.forEach((r, k) => r.sort((a, c) => ORD4[k].indexOf(key(a)) - ORD4[k].indexOf(key(c))));
   const E = []; Sn.forEach(w => { for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const v = w.slice(); [v[i], v[j]] = [v[j], v[i]]; if (len(v) === len(w) + 1) E.push([w, v]); } });
   let sel = start.split('').map(Number); if (!Sn.some(w => key(w) === key(sel))) sel = Sn[Sn.length - 1];
@@ -179,17 +179,14 @@ function bruhat(id, n, start, b) {
     const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
     const ff = getComputedStyle(document.body).fontFamily.replace(/"/g, "'");
     const cs = getComputedStyle(s), ink = cs.color, bg = getComputedStyle(s.closest('.panel')).backgroundColor, ln = getComputedStyle(rd.parentNode).borderTopColor, acc = getComputedStyle(R0).getPropertyValue('--acc').trim() || '#e8632b';
-    const inI = w => leq(w, sel), fs = W < 420 ? 11.5 : 13, r = W < 420 ? 4.5 : 5.5;
-    /* square lattice: neighbours in a row are 2u apart, consecutive rows 2u apart, every row centred */
-    const mx = Math.max(...rk.map(x => x.length)), lw = fs * 2.6 + r + 6, u = Math.max(8, Math.min((W - 2 * lw) / (2 * (mx - 1)), (H - 2 * (fs + r + 6)) / (2 * top))), cx = W / 2, cy = H / 2, pos = {};
-    rk.forEach((row, k) => row.forEach((w, i) => { pos[key(w)] = [cx + (i - (row.length - 1) / 2) * 2 * u, cy + (top / 2 - k) * 2 * u]; }));
+    const inI = w => leq(w, sel), fs = W < 420 ? 12 : 13.5, bw = (W < 420 ? 9 : 11) * n + 2, bh = fs + 12;
+    /* same horizontal gap on every rank, rows centred: the order keeps its symmetric diamond shape */
+    const py = 18, mx = Math.max(...rk.map(r => r.length)), gap = Math.min((W - bw - 12) / Math.max(mx - 1, 1), bw * 2.2), pos = {};
+    rk.forEach((r, k) => r.forEach((w, i) => { pos[key(w)] = [W / 2 + (i - (r.length - 1) / 2) * gap, H - py - bh / 2 - (H - 2 * py - bh) * k / top]; }));
     const mu = getComputedStyle(rd).color;   // muted text colour, for elements outside the interval
-    const ed = ([a, c], on) => { const [x1, y1] = pos[key(a)], [x2, y2] = pos[key(c)]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on ? ink : mu}" stroke-opacity="${on ? 1 : .5}" stroke-width="${on ? 2.2 : 1}"/>`; };
+    const ed = ([a, c], on) => { const [x1, y1] = pos[key(a)], [x2, y2] = pos[key(c)]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on ? ink : mu}" stroke-opacity="${on ? 1 : .55}" stroke-width="${on ? 2 : 1.2}"/>`; };
     let o = E.filter(e => !inI(e[1])).map(e => ed(e, false)).join('') + E.filter(e => inI(e[1])).map(e => ed(e, true)).join('');
-    Sn.forEach(w => { const k = key(w), [x, y] = pos[k], on = inI(w), me = k === key(sel), l = len(w);
-      /* label beside the node: left half to the left, right half and centre to the right, ends above and below */
-      const [tx, ty, an] = l === 0 ? [x, y + r + fs + 2, 'middle'] : l === top ? [x, y - r - 6, 'middle'] : x < cx - 1 ? [x - r - 5, y + fs * .35, 'end'] : [x + r + 5, y + fs * .35, 'start'];
-      o += `<g data-k="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="${me ? r + 1.5 : r}" fill="${me ? acc : on ? ink : bg}" stroke="${me ? acc : on ? ink : mu}" stroke-width="1.2"/><text x="${tx}" y="${ty}" text-anchor="${an}" font-family="${ff}" font-size="${fs}" font-weight="${me || on ? 600 : 400}" fill="${me ? acc : on ? ink : mu}" paint-order="stroke" stroke="${bg}" stroke-width="3">${k}</text></g>`; });
+    Sn.forEach(w => { const k = key(w), [x, y] = pos[k], on = inI(w), me = k === key(sel); o += `<g data-k="${k}" style="cursor:pointer"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="${me ? acc : on ? ink : bg}" stroke="${me ? acc : on ? ink : mu}" stroke-width="${on || me ? 1 : 1.2}"/><text x="${x}" y="${y + fs * .36}" text-anchor="middle" font-family="${ff}" font-size="${fs}" font-weight="500" fill="${me ? '#fff' : on ? bg : ink}">${k}</text></g>`; });
     s.innerHTML = o;
     const parts = [`\\ell(${key(sel)})=${len(sel)}`, `\\operatorname{code}=(${code(sel).join(',')})`, `\\#[e,w]=${Sn.filter(inI).length}`];
     if (b.vexillary !== false && n === 4) parts.push(`\\text{${has2143(sel) ? T.notvex : T.vex}}`);
