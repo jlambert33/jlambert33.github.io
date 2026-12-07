@@ -62,6 +62,7 @@ Dentro dos textos você pode usar: `**negrito**`, `*itálico*`, `[link](https://
 | `links` | grupos de `links.yml` | `title` |
 | `bruhat` | ordem de Bruhat interativa de $S_3$ ou $S_4$ | `n`, `start`, `caption` |
 | `lehmer` | diagrama do código de Lehmer interativo | `title`, `text`, `examples` |
+| `columns` | outros blocos lado a lado (empilhados no celular) | `blocks: [...]`, `widths: [7, 4]` |
 | `html` | HTML seu, usado como está | `html` |
 
 Exemplo de uma página nova:

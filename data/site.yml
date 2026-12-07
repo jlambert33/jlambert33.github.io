@@ -194,48 +194,51 @@ pages:
   - id: research
     title: {en: Research, pt: Pesquisa}
     blocks:
-      - type: text
-        text:
-          pt: |
-            Uma variedade flag real é um espaço homogêneo $\mathbb{F}_\Theta = G/P_\Theta$, com $G$ um grupo
-            de Lie real semissimples e $P_\Theta$ um subgrupo parabólico. Suas células de Schubert são indexadas
-            pelo grupo de Weyl $W$, e o operador de bordo celular tem coeficientes
+      - type: columns                   # text on the left, topics on the right
+        widths: [7, 4]
+        blocks:
+            - type: text
+              text:
+                pt: |
+                  Uma variedade flag real é um espaço homogêneo $\mathbb{F}_\Theta = G/P_\Theta$, com $G$ um grupo
+                  de Lie real semissimples e $P_\Theta$ um subgrupo parabólico. Suas células de Schubert são indexadas
+                  pelo grupo de Weyl $W$, e o operador de bordo celular tem coeficientes
 
-            $$\partial\, \mathcal{S}_w=\sum_{w' \lessdot w} c(w,w')\,\mathcal{S}_{w'},\qquad c(w,w')\in\{0,\pm 2\}.$$
+                  $$\partial\, \mathcal{S}_w=\sum_{w' \lessdot w} c(w,w')\,\mathcal{S}_{w'},\qquad c(w,w')\in\{0,\pm 2\}.$$
 
-            Boa parte do meu trabalho, com Lonardo Rabelo, transforma isso em combinatória: fórmulas para
-            $c(w,w')$ via alturas de raízes, a homologia inteira de Grassmannianas isotrópicas e ortogonais, e
-            polinômios de Poincaré de variedades flag reais clássicas e excepcionais, calculados e conferidos em SageMath.
+                  Boa parte do meu trabalho, com Lonardo Rabelo, transforma isso em combinatória: fórmulas para
+                  $c(w,w')$ via alturas de raízes, a homologia inteira de Grassmannianas isotrópicas e ortogonais, e
+                  polinômios de Poincaré de variedades flag reais clássicas e excepcionais, calculados e conferidos em SageMath.
 
-            No lado combinatório, estudo a ordem de Bruhat em grupos de Coxeter, permutações Grassmannianas e com
-            sinal, e evitação de padrões, como as permutações com sinal theta-vexilares e amenable.
-          en: |
-            A real flag manifold is a homogeneous space $\mathbb{F}_\Theta = G/P_\Theta$, with $G$ a real
-            semisimple Lie group and $P_\Theta$ a parabolic subgroup. Its Schubert cells are indexed by the
-            Weyl group $W$, and the cellular boundary map has coefficients
+                  No lado combinatório, estudo a ordem de Bruhat em grupos de Coxeter, permutações Grassmannianas e com
+                  sinal, e evitação de padrões, como as permutações com sinal theta-vexilares e amenable.
+                en: |
+                  A real flag manifold is a homogeneous space $\mathbb{F}_\Theta = G/P_\Theta$, with $G$ a real
+                  semisimple Lie group and $P_\Theta$ a parabolic subgroup. Its Schubert cells are indexed by the
+                  Weyl group $W$, and the cellular boundary map has coefficients
 
-            $$\partial\, \mathcal{S}_w=\sum_{w' \lessdot w} c(w,w')\,\mathcal{S}_{w'},\qquad c(w,w')\in\{0,\pm 2\}.$$
+                  $$\partial\, \mathcal{S}_w=\sum_{w' \lessdot w} c(w,w')\,\mathcal{S}_{w'},\qquad c(w,w')\in\{0,\pm 2\}.$$
 
-            Much of my work, with Lonardo Rabelo, turns this into combinatorics: formulas for $c(w,w')$
-            through heights of roots, the integral homology of isotropic and orthogonal Grassmannians, and
-            Poincaré polynomials of classical and exceptional real flag manifolds, computed and checked in SageMath.
+                  Much of my work, with Lonardo Rabelo, turns this into combinatorics: formulas for $c(w,w')$
+                  through heights of roots, the integral homology of isotropic and orthogonal Grassmannians, and
+                  Poincaré polynomials of classical and exceptional real flag manifolds, computed and checked in SageMath.
 
-            On the combinatorial side I study the Bruhat order on Coxeter groups, Grassmannian and signed
-            permutations, and pattern avoidance, such as theta-vexillary and amenable signed permutations.
-      - type: cards
-        items:
-          - title: {en: Topology of flag manifolds, pt: Topologia de variedades flag}
-            accent: false
-            text: {en: "Cellular homology, boundary coefficients, Poincaré polynomials over $\\mathbb{Z}$ and $\\mathbb{Z}_2$.", pt: "Homologia celular, coeficientes de bordo, polinômios de Poincaré sobre $\\mathbb{Z}$ e $\\mathbb{Z}_2$."}
-          - title: {en: Combinatorics of Coxeter groups, pt: Combinatória de grupos de Coxeter}
-            accent: false
-            text: {en: "Bruhat order, covering relations, Lehmer codes, signed permutations.", pt: "Ordem de Bruhat, relações de cobertura, códigos de Lehmer, permutações com sinal."}
-          - title: {en: Intersections of Schubert cells, pt: Interseções de células de Schubert}
-            accent: false
-            text: {en: "Topology of intersections of real Schubert cells, such as the number of their connected components.", pt: "Topologia das interseções de células de Schubert reais, como o número de componentes conexas."}
-          - title: {en: Computation, pt: Computação}
-            accent: false
-            text: {en: "SageMath code for the homology of real flag manifolds, on GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology).", pt: "Código SageMath para a homologia de variedades flag reais, no GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology)."}
+                  On the combinatorial side I study the Bruhat order on Coxeter groups, Grassmannian and signed
+                  permutations, and pattern avoidance, such as theta-vexillary and amenable signed permutations.
+            - type: cards
+              items:
+                - title: {en: Topology of flag manifolds, pt: Topologia de variedades flag}
+                  accent: false
+                  text: {en: "Cellular homology, boundary coefficients, Poincaré polynomials over $\\mathbb{Z}$ and $\\mathbb{Z}_2$.", pt: "Homologia celular, coeficientes de bordo, polinômios de Poincaré sobre $\\mathbb{Z}$ e $\\mathbb{Z}_2$."}
+                - title: {en: Combinatorics of Coxeter groups, pt: Combinatória de grupos de Coxeter}
+                  accent: false
+                  text: {en: "Bruhat order, covering relations, Lehmer codes, signed permutations.", pt: "Ordem de Bruhat, relações de cobertura, códigos de Lehmer, permutações com sinal."}
+                - title: {en: Intersections of Schubert cells, pt: Interseções de células de Schubert}
+                  accent: false
+                  text: {en: "Topology of intersections of real Schubert cells, such as the number of their connected components.", pt: "Topologia das interseções de células de Schubert reais, como o número de componentes conexas."}
+                - title: {en: Computation, pt: Computação}
+                  accent: false
+                  text: {en: "SageMath code for the homology of real flag manifolds, on GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology).", pt: "Código SageMath para a homologia de variedades flag reais, no GitHub: [FlagManifoldTopology](https://github.com/jlambert33/FlagManifoldTopology)."}
       - type: talks
         title: {en: Talks, pt: Palestras}
 

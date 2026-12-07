@@ -159,6 +159,8 @@ const B = {
     after.push(() => lehmer(id, S0(b.start || ex[0])));
     return `${head(b)}<div class="md">${md(b.text)}</div><div class="lc"><label for="${id}i">w =</label><input id="${id}i" inputmode="numeric" maxlength="9" autocomplete="off">${ex.map(e => `<button type="button" data-w="${esc(e)}">${esc(e)}</button>`).join('')}</div><p class="warn" id="${id}e"></p><div class="dg" id="${id}d"></div><p id="${id}r" style="margin-top:14px"></p>`;
   },
+  columns: b => { const L = arr(b.blocks).map(render).filter(Boolean); if (!L.length) return ''; const w = arr(b.widths).map(x => parseFloat(x) || 1);
+    return `${head(b)}<div class="cols" style="grid-template-columns:${L.map((_, i) => `minmax(0,${w[i] || 1}fr)`).join(' ')}">${L.map(h => `<div>${h}</div>`).join('')}</div>`; },   // blocks side by side
   html: b => S0(b.html)   // your own HTML, used as is
 };
 const render = b => { if (!b || b.hide) return ''; const f = B[b.type]; if (!f) return `<p class="warn">Unknown block type: ${esc(b.type)}</p>`; try { return f(b) || ''; } catch (e) { console.error(e); return `<p class="warn">Block "${esc(b.type)}" could not be shown.</p>`; } };
