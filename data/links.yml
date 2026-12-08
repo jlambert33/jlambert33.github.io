@@ -1,16 +1,35 @@
 # Groups of links for the "links" block. Add or remove groups and items freely.
+# Any text can be written once or as {en: ..., pt: ...}.
 
 groups:
-  - title: Tools I use
+  - title: {en: Useful tools, pt: Ferramentas úteis}
     items:
-      - {name: FindStat, url: "https://www.findstat.org/", text: "A database of combinatorial statistics and maps, many of them on permutations, connected to SageMath."}
-      - {name: OEIS, url: "https://oeis.org/", text: "The On-Line Encyclopedia of Integer Sequences. The first stop after counting anything."}
-      - {name: Database of Permutation Pattern Avoidance, url: "https://math.depaul.edu/bridget/patterns.html", text: "Bridget Tenner's catalogue of permutation classes defined by patterns, vexillary ones included."}
-      - {name: SageMath documentation, url: "https://doc.sagemath.org/", text: "Reference and tutorials for the system behind most of my computations."}
-      - {name: CoCalc, url: "https://cocalc.com/", text: "SageMath in the browser, no installation needed. Good for a first contact with computer algebra."}
-  - title: For the curious
+      - name: OEIS
+        url: "https://oeis.org/"
+        text: {en: "The On-Line Encyclopedia of Integer Sequences. The first stop after counting anything.", pt: "A enciclopédia on-line de sequências de inteiros. A primeira parada depois de contar qualquer coisa."}
+      - name: Database of Permutation Pattern Avoidance
+        url: "https://math.depaul.edu/bridget/patterns.html"
+        text: {en: "Bridget Tenner's catalogue of permutation classes defined by patterns, vexillary ones included.", pt: "Catálogo de Bridget Tenner de classes de permutações definidas por padrões, incluindo as vexilares."}
+      - name: {en: SageMath documentation, pt: Documentação do SageMath}
+        url: "https://doc.sagemath.org/"
+        text: {en: "Reference and tutorials for the system behind most of my computations.", pt: "Referência e tutoriais do sistema por trás da maior parte das minhas contas."}
+      - name: CoCalc
+        url: "https://cocalc.com/"
+        text: {en: "SageMath in the browser, no installation needed. Good for a first contact with computer algebra.", pt: "SageMath no navegador, sem instalar nada. Bom para um primeiro contato com álgebra computacional."}
+      - name: FindStat
+        url: "https://www.findstat.org/"
+        text: {en: "A database of combinatorial statistics and maps, many of them on permutations, connected to SageMath.", pt: "Um banco de dados de estatísticas e aplicações combinatórias, muitas sobre permutações, integrado ao SageMath."}
+  - title: {en: For the curious, pt: Para curiosos}
     items:
-      - {name: Numberphile, url: "https://www.youtube.com/@numberphile", text: "Videos about numbers, for students and anyone curious."}
-      - {name: 3Blue1Brown, url: "https://www.youtube.com/@3blue1brown", text: "Animated explanations where the picture comes first: linear algebra, calculus, topology and more."}
-      - {name: Mathologer, url: "https://www.youtube.com/@Mathologer", text: "Beautiful proofs, explained step by step."}
-      - {name: Quanta Magazine, url: "https://www.quantamagazine.org/mathematics/", text: "Well-written stories about current research in mathematics."}
+      - name: Numberphile
+        url: "https://www.youtube.com/@numberphile"
+        text: {en: "Videos about numbers, for students and anyone curious.", pt: "Vídeos sobre números, para estudantes e qualquer curioso."}
+      - name: 3Blue1Brown
+        url: "https://www.youtube.com/@3blue1brown"
+        text: {en: "Animated explanations where the picture comes first: linear algebra, calculus, topology and more.", pt: "Explicações animadas em que a imagem vem primeiro: álgebra linear, cálculo, topologia e mais."}
+      - name: Mathologer
+        url: "https://www.youtube.com/@Mathologer"
+        text: {en: "Beautiful proofs, explained step by step.", pt: "Demonstrações bonitas, explicadas passo a passo."}
+      - name: Quanta Magazine
+        url: "https://www.quantamagazine.org/mathematics/"
+        text: {en: "Well-written stories about current research in mathematics.", pt: "Reportagens bem escritas sobre a pesquisa atual em matemática."}
