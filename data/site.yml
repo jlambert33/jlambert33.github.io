@@ -139,8 +139,9 @@ pages:
 
                 $$P(t)=\sum_{w\in S_n} t^{\ell(w)}=\prod_{k=1}^{n}\bigl(1+t+\cdots+t^{k-1}\bigr)=[n]_t!\,,$$
 
-                pois todo coeficiente de bordo $c(w,w')\in\{0,\pm2\}$ se anula módulo 2. Para $n=4$, os
-                coeficientes são os tamanhos das fileiras do diagrama acima: $1+3t+5t^2+6t^3+5t^4+3t^5+t^6$.
+                pois todo coeficiente de bordo $c(w,w')\in\{0,\pm2\}$ se anula módulo 2. Para $n=4$, o
+                coeficiente de $t^k$ é o número de permutações de comprimento $k$, isto é, o número de elementos
+                na $k$-ésima fileira do diagrama acima: $1+3t+5t^2+6t^3+5t^4+3t^5+t^6$.
                 Sobre $\mathbb{Z}$, os coeficientes $\pm2$ criam torção, e calculá-los é boa parte do meu
                 trabalho com L. Rabelo.
               en: |
@@ -148,8 +149,9 @@ pages:
 
                 $$P(t)=\sum_{w\in S_n} t^{\ell(w)}=\prod_{k=1}^{n}\bigl(1+t+\cdots+t^{k-1}\bigr)=[n]_t!\,,$$
 
-                since every boundary coefficient $c(w,w')\in\{0,\pm2\}$ vanishes mod 2. For $n=4$ these are the
-                row sizes of the diagram above: $1+3t+5t^2+6t^3+5t^4+3t^5+t^6$. Over $\mathbb{Z}$ the coefficients
+                since every boundary coefficient $c(w,w')\in\{0,\pm2\}$ vanishes mod 2. For $n=4$, the coefficient
+                of $t^k$ is the number of permutations of length $k$, that is, the number of elements in the $k$-th
+                row of the diagram above: $1+3t+5t^2+6t^3+5t^4+3t^5+t^6$. Over $\mathbb{Z}$ the coefficients
                 $\pm2$ create torsion, and computing them is much of my work with L. Rabelo.
             links:
               - {label: "arXiv:2605.04944", url: "https://arxiv.org/abs/2605.04944"}
