@@ -7,6 +7,16 @@
 
 - type: article
   year: 2026
+  title: On the computation of homology of type A real flag manifolds
+  authors: with L. Rabelo
+  bibauthors: [Jordan Lambert, Lonardo Rabelo]
+  venue: Tohoku Math. J. (2) 78(4) (2026), 467–499
+  links:
+    DOI: https://doi.org/10.2748/tmj.20250313
+    arXiv: https://arxiv.org/abs/2306.01127
+
+- type: article
+  year: 2026
   title: The Bruhat order on symmetric groups via intrinsic coverings of compositions
   authors: with L. Rabelo
   bibauthors: [Jordan Lambert, Lonardo Rabelo]
@@ -72,15 +82,6 @@
   links:
     arXiv: https://arxiv.org/abs/2605.04944
     SageMath code: https://github.com/jlambert33/FlagManifoldTopology
-
-- type: preprint
-  year: 2023
-  title: On the computation of homology of type A real flag manifolds
-  authors: with L. Rabelo
-  bibauthors: [Jordan Lambert, Lonardo Rabelo]
-  status: To appear in Tohoku Math. J.
-  links:
-    arXiv: https://arxiv.org/abs/2306.01127
 
 - type: thesis
   year: 2017
